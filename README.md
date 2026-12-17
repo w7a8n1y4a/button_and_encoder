@@ -318,6 +318,13 @@ Connect a normally open button between its GPIO and GND. When using a KY-040, co
     ],
     "max_bytes": 6,
     "description": "Button gesture or a detent of rotation.",
+    "examples": {
+      "Single click": "One",
+      "Double-click": "Double",
+      "Long press": "Long",
+      "Turn right": "Right",
+      "Turn left": "Left"
+    },
     "optional": false,
     "nullable": false,
     "routing": "broadcast"

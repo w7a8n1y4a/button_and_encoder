@@ -136,6 +136,12 @@ output:
     enum: [One, Double, Long, Right, Left]
     max_bytes: 6
     description: Button gesture or a detent of rotation.
+    examples:
+      "Single click": One
+      "Double-click": Double
+      "Long press": Long
+      "Turn right": Right
+      "Turn left": Left
   button_one_click_message:
     type: string
     codec: utf8
