@@ -20,14 +20,17 @@ Save GPIO, timing or message changes in Pepeunit and send `EnvUpdate` to apply t
 
 1. Create a Button and Encoder Unit in Pepeunit. Under **Version**, select a tag and choose `button-and-encoder-CHIP.bin` for the board's chip. The same file supports USB installation and OTA updates. Use a board with at least 2 MB of flash for ESP8266 or 4 MB for ESP32.
 2. In **Environment variables**, set `PUC_WIFI_SSID` and `PUC_WIFI_PASS`. Leave the password empty for an open network. Set `PIN_BUTTON`, `PIN_ENCODER_CLK` and `PIN_ENCODER_DT` to match the wiring or use `-1` for the defaults below. For a standalone button, set `FF_ENCODER_ENABLE=false`.
-3. Download the firmware and `.env` from **Installation**. Connect the board over USB and write both files using [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html).
+3. Download the firmware and `.env` from **Installation**. Connect the board over USB. Erase its flash, then write both files using [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html).
+
+   The erase step deletes all existing data on the board's flash. For ESP32-S31, use esptool 5.3.0 or later. [esptool 5.3.0 release notes](https://github.com/espressif/esptool/releases/tag/v5.3.0).
 
    ```sh
-   esptool --port PORT --after no-reset write-flash 0x0 button-and-encoder-CHIP.bin
+   esptool --port PORT --after no-reset erase-flash &&
+   esptool --port PORT --after no-reset write-flash 0x0 button-and-encoder-CHIP.bin &&
    esptool --port PORT write-flash 0x1C000 .env
    ```
 
-   Replace `PORT` with the serial port and `CHIP` with the chip in the filename. For ESP8266, write `.env` at `0x11000`. For ESP32-S31, add `--no-stub` before `write-flash` in both commands.
+   Replace `PORT` with the serial port and `CHIP` with the chip in the filename. For ESP8266, write `.env` at `0x11000`.
 4. Check that the Unit appears online. Link `encoder_action` to a receiver and verify that it receives actions when you press the button or turn the encoder.
 
 Connect a normally open button between its GPIO and GND. When using a KY-040, connect `SW` to the button GPIO, `CLK` and `DT` to their configured GPIOs, `+` to 3.3 V and `GND` to ground. The firmware enables pull-ups on the inputs. Swap `CLK` and `DT` if the reported directions are reversed. Check your board's pinout and use GPIO numbers in the environment.
