@@ -39,6 +39,8 @@ docs:
     | `esp32s31` | 4 | 3 | 2 |
     | `esp32c2`, `esp32c3`, `esp32c5`, `esp32c61` | 4 | 5 | 6 |
     | `esp32c6` | 18 | 19 | 20 |
+  schema:
+    link: https://minio.pepemoss.com/public-data/schema/button_encoder.png
 
 env:
   FF_ENCODER_ENABLE:
